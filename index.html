@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Санта читает желания</title>
+<style>
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background: #0c2a26;
+    overflow-x: hidden;
+    color: white;
+}
+.container {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 25px 18px;
+}
+h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 18px;
+}
+.description {
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: center;
+    margin-bottom: 26px;
+}
+input, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+textarea { height: 130px; }
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(180deg, #d04032 0%, #b12a1e 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+#notify,#popup{
+    position: fixed;
+    background:#f9f1e3;
+    color:#46392b;
+    padding:12px 18px;
+    border-radius:14px;
+    border:2px solid #d8c29a;
+    display:none;
+    font-size:14px;
+    font-weight:600;
+    max-width:90%;
+    left:50%;transform:translateX(-50%);
+    z-index:9999;text-align:center;
+}
+#notify{top:14px;}
+#popup{bottom:26px;}
+</style>
+</head>
+<body>
+<div id="notify">Сообщение отправлено!</div>
+<div id="popup">Спасибо!</div>
+<div class="container">
+<h1>Санта читает желания. Может прочитать и твоё!</h1>
+<p class="description">Каждый год Тайный Санта отправляет подарки случайным людям.</p>
+<input placeholder="Например: Алина">
+<input placeholder="Например: Москва">
+<textarea placeholder="Напиши своё желание..."></textarea>
+<button onclick="showPopup()">Отправить</button>
+</div>
+
+<script>
+function showPopup(){
+ document.getElementById('popup').style.display='block';
+ setTimeout(()=>{document.getElementById('popup').style.display='none';},2000);
+}
+</script>
+</body>
+</html>
